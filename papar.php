@@ -1,7 +1,13 @@
 <?php
-session_start();
+include 'db.php';
 
-if (!isset($_SESSION['name'])) {
+// Ambil ID dari URL
+$id = $_GET['id'] ?? 0;
+$sql = "SELECT * FROM pelajar WHERE id = $id";
+$result = mysqli_query($conn, $sql);
+$row = mysqli_fetch_assoc($result);
+
+if (!$row) {
     echo "Tiada data ditemui. Sila isi borang dahulu <a href='index.php'>di sini</a>.";
     exit();
 }
@@ -19,10 +25,10 @@ if (!isset($_SESSION['name'])) {
     <div class="container">
         <h2>Maklumat Biodata Pelajar</h2>
 
-        <p><strong>Nama:</strong> <?php echo htmlspecialchars($_SESSION['name']); ?></p>
-        <p><strong>No.Matrik:</strong> <?php echo htmlspecialchars($_SESSION['matricId']); ?></p>
-        <p><strong>Kelas:</strong> <?php echo htmlspecialchars($_SESSION['class']); ?></p>
-        <p><strong>Kursus:</strong> <?php echo htmlspecialchars($_SESSION['course']); ?></p>
+        <p><strong>Nama:</strong> <?php echo htmlspecialchars($row['name']); ?></p>
+        <p><strong>No.Matrik:</strong> <?php echo htmlspecialchars($row['matricId']); ?></p>
+        <p><strong>Kelas:</strong> <?php echo htmlspecialchars($row['class']); ?></p>
+        <p><strong>Kursus:</strong> <?php echo htmlspecialchars($row['course']); ?></p>
         <br>
 
         <a href="index.php">Isi Semula</a>
